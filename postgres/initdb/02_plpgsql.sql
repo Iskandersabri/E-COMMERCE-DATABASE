@@ -129,27 +129,7 @@ BEGIN
 END;
 $$;
 
-DROP TRIGGER IF EXISTS trg_product_seller_chk ON product;
-CREATE OR REPLACE FUNCTION tf_product_seller_chk()
-RETURNS TRIGGER
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    v_role TEXT;
-BEGIN
-    SELECT role INTO v_role FROM app_user WHERE user_id = NEW.seller_id;
 
-    IF v_role IS NULL THEN
-        RAISE EXCEPTION 'seller_id % does not exist', NEW.seller_id;
-    END IF;
-
-    IF v_role <> 'seller' THEN
-        RAISE EXCEPTION 'user % is a %, not a seller', NEW.seller_id, v_role;
-    END IF;
-
-    RETURN NEW;
-END;
-$$;
 
 DROP TRIGGER IF EXISTS trg_product_seller_chk ON product;
 CREATE TRIGGER trg_product_seller_chk

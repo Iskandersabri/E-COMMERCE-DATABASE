@@ -1,5 +1,26 @@
-.env
-*.log
+# Docker volumes
 pgdata/
 mongodata/
+neo4jdata/
+cassandradata/
+
+# Exports (generated from PostgreSQL)
+exports/*.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
