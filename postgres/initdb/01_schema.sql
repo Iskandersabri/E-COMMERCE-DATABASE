@@ -33,14 +33,14 @@ CREATE TABLE app_user (
 
 
 CREATE TABLE client (
-    default_address address_t
+    default_address address_t,
+    UNIQUE (user_id)
 ) INHERITS (app_user);
-
-
 
 CREATE TABLE seller (
     business_name  TEXT NOT NULL,
-    payout_account TEXT
+    payout_account TEXT,
+    UNIQUE (user_id)
 ) INHERITS (app_user);
 
 
