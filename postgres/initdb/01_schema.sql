@@ -18,12 +18,14 @@ CREATE TYPE address_t AS (
     country  CHAR(2)
 );
 
+CREATE SEQUENCE app_user_id_seq;
+
 CREATE TABLE app_user (
-    user_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id     BIGINT PRIMARY KEY DEFAULT nextval('app_user_id_seq'),
     email       TEXT        NOT NULL UNIQUE,
     first_name  TEXT        NOT NULL,
     last_name   TEXT        NOT NULL,
-    phone       TEXT        NOT NULL,
+    phone       TEXT,
     role        TEXT        NOT NULL
                             CHECK (role IN ('client', 'seller', 'admin')),
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
