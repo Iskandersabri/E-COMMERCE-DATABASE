@@ -156,3 +156,40 @@ CREATE TRIGGER trg_product_seller_chk
 BEFORE INSERT OR UPDATE OF seller_id ON product
 FOR EACH ROW
 EXECUTE FUNCTION tf_product_seller_chk();
+
+
+CREATE OR REPLACE PROCEDURE proc_collect_cod(
+    p_order_id BIGINT,
+    p_amount   NUMERIC,
+    p_agent    TEXT
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_status TEXT;
+BEGIN
+    IF p_amount <= 0 THEN
+        RAISE EXCEPTION 'Collection amount must be positive';
+    END IF;
+
+    SELECT status INTO v_status FROM "order" WHERE order_id = p_order_id FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Order % does not exist', p_order_id;
+    END IF;
+
+    IF v_status NOT IN ('shipped','delivered') THEN
+        RAISE EXCEPTION 'Cannot collect COD for order % in status %',
+              p_order_id, v_status;
+    END IF;
+
+    INSERT INTO cod_collection (order_id, amount, collected_by)
+    VALUES (p_order_id, p_amount, p_agent)
+    ON CONFLICT (order_id) DO NOTHING;
+
+    UPDATE "order"
+       SET status = 'delivered',
+           updated_at = now()
+     WHERE order_id = p_order_id;
+END;
+$$;
