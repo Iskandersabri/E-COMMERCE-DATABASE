@@ -54,7 +54,7 @@ ALTER TABLE seller VALIDATE CONSTRAINT seller_role_chk;
 
 CREATE TABLE product (
     product_id  BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    seller_id   BIGINT      NOT NULL REFERENCES app_user(user_id)
+    seller_id   BIGINT      NOT NULL REFERENCES seller(user_id)
                             ON DELETE RESTRICT ON UPDATE CASCADE,
     sku         TEXT        NOT NULL UNIQUE,
     title       TEXT        NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE inventory (
 
 CREATE TABLE "order" (
     order_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    user_id       BIGINT      NOT NULL REFERENCES app_user(user_id)
+    user_id       BIGINT      NOT NULL REFERENCES client(user_id)
                               ON DELETE RESTRICT ON UPDATE CASCADE,
     status        TEXT        NOT NULL DEFAULT 'pending'
                               CHECK (status IN (
